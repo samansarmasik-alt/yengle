@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenli Erişim</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #00ffcc;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        input {
+            padding: 12px;
+            width: 80%;
+            max-width: 400px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            background-color: #2a2a2a;
+            color: white;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+        button {
+            padding: 12px 24px;
+            background-color: #00ffcc;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #00b38f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Sisteme Bağlandınız</h1>
+        <p>Erişmek istediğiniz tam adresi girin (https:// ile başlayın)</p>
+        
+        <input type="text" id="urlInput" placeholder="https://instagram.com">
+        <br>
+        <button onclick="baglan()">Git</button>
+    </div>
+
+    <script>
+        function baglan() {
+            let url = document.getElementById("urlInput").value;
+            if(url) {
+                // Adresi proxy sunucumuza gönderiyoruz
+                window.location.href = "/proxy?url=" + encodeURIComponent(url);
+            } else {
+                alert("Lütfen bir adres girin.");
+            }
+        }
+    </script>
+
+</body>
+</html>
